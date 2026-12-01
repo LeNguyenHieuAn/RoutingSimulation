@@ -69,6 +69,7 @@ void CsvTopologyStorage::loadTopology(const std::string& csvPath, std::unordered
     std::ifstream fIn(csvPath,std::ios::in);
     if (!fIn.is_open())
         throw std::runtime_error("Cannot open csv file");
+    routers.clear();
     logger.logInfo("Loading Topology from CSV file");
     std::vector<std::string>row;
     std::vector<Router_>routers_;
