@@ -39,7 +39,7 @@ namespace{
     }
 
     void addLink(std::unordered_map<std::string,std::shared_ptr<Router>>& routers, const Link_& link){
-        if (!routers.contains(link.ipA) || !routers.contains(link.ipB))
+        if (!routers.contains(link.ipA)|| !routers.contains(link.ipB))
             throw std::invalid_argument("Cannot add link, one of the routers or both of them does not exist");
         std::shared_ptr<Interface>ifaceA = std::make_shared<Interface>(link.ifaceA, link.ipB, link.ifaceB, link.isUp, link.cost);
         std::shared_ptr<Interface>ifaceB = std::make_shared<Interface>(link.ifaceB, link.ipA, link.ifaceA, link.isUp, link.cost);
@@ -69,7 +69,6 @@ void CsvTopologyStorage::loadTopology(const std::string& csvPath, std::unordered
     std::ifstream fIn(csvPath,std::ios::in);
     if (!fIn.is_open())
         throw std::runtime_error("Cannot open csv file");
-    routers.clear();
     logger.logInfo("Loading Topology from CSV file");
     std::vector<std::string>row;
     std::vector<Router_>routers_;
@@ -82,7 +81,7 @@ void CsvTopologyStorage::loadTopology(const std::string& csvPath, std::unordered
         countLine++;
         if (!line.empty() && line.back() == '\r')
             line.pop_back();
-        if (line.empty() || line[0] == '#')
+        if (line.empty() || line.front() == '#')
             continue;
         std::stringstream s(line);
         while (getline(s,words,',')){
@@ -92,40 +91,27 @@ void CsvTopologyStorage::loadTopology(const std::string& csvPath, std::unordered
             continue;
         try{
             if (row.at(0) == "ROUTER"){
-                if (row.size() == 2){
+                if (row.size() == 2)
                         routers_.emplace_back(Router_{row.at(1)});
-                }
-                else{
+                else
                     throw std::invalid_argument("Has wrong number of fields for ROUTER");
-                }
             }
-            else{
+            else
                 if (row.at(0) == "LINK"){
-                    if (row.size() == 7){
-                        if (row.at(6) == "UP" || row.at(6) == "DOWN"){
-                            links_.emplace_back(Link_{row.at(1),row.at(2),row.at(3),row.at(4),std::stoll(row.at(5)),row.at(6) == "UP"});
-                        }
-                        else{
-                            throw std::invalid_argument("Invalid link status: " + row.at(6));
-                        }
-                    }
-                    else{
+                    if (row.size() == 7)
+                      links_.emplace_back(Link_{row.at(1),row.at(2),row.at(3),row.at(4),std::stoll(row.at(5)),row.at(6) == "UP"});
+                    else
                         throw std::invalid_argument("Has wrong number of fields for LINK");
-                    }
                 }
                 else
                     if (row.at(0) == "STATIC"){
-                        if (row.size() == 7){
+                        if (row.size() == 7)
                             routes_.emplace_back(StaticRoute_{row.at(1),row.at(2),row.at(3),row.at(4),std::stoi(row.at(5)),std::stoll(row.at(6))});
-                        }
-                        else{
+                        else
                             throw std::invalid_argument("Has wrong number of fields for STATIC");
-                        }
                     }
-                    else{
+                    else
                         throw std::invalid_argument("Has unknown type: " + row.at(0));
-                    }
-                }
         }
         catch (std::exception &msg){
             logger.logWarning("Line " + std::to_string(countLine) + " format error: " + msg.what());
