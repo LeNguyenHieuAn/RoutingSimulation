@@ -49,9 +49,6 @@ RoutingSimulation/
 - **CMake:** `>= 3.16`
 - **Trình biên dịch C++20** (hỗ trợ đầy đủ `<format>` và `<chrono>`):
   - `GCC 13+` / `MinGW-w64 GCC 13+`
-  - `Clang 17+`
-  - `MSVC 2022` (Visual Studio 17.x)
-
 ---
 
 ## Hướng dẫn biên dịch và chạy
