@@ -20,7 +20,7 @@ namespace Ask{
                 }
             }
             catch (const std::exception& msg) {
-                std::cout << "Invalid input. Please enter a valid number between " << min << " and " << max << ".\n";
+                std::cout << msg.what() << ".\n";
             }
         }
     }
@@ -40,7 +40,7 @@ namespace Ask{
                 }
             }
             catch (const std::exception& msg) {
-                std::cout << "Invalid input. Please enter a valid number between " << min << " and " << max << ".\n";
+                std::cout << msg.what() << ".\n";
             }
         }
     }
