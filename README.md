@@ -58,8 +58,8 @@ RoutingSimulation/
 ### 1. Biên dịch (chế độ Debug kiểm tra chặt `-Werror`)
 
 ```bash
-cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Debug
-cmake --build build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build --config Debug
 ```
 
 *(Để tối ưu hiệu năng khi chạy thực tế, thay `Debug` bằng `Release`.)*
